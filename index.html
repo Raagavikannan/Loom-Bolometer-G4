@@ -1,25 +1,49 @@
 <!doctype html>
 <html lang="en">
-    <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Loom Bolometer</title>
     <link rel="stylesheet" href="style.css">
-    </head><body><main><header>
-        <div><small>TAPESTRY LOFT ARCADE</small>
-        <h1>LOOM <span>BOLOMETER</span></h1></div>
-        <button id="restart">↻ RESTART</button></header>
-        <section id="menu"><p class="symbol">✳</p>
-        <small>AIM • REFLECT • REVEAL</small>
-        <h2>Find the heat<br><i>between the threads.</i>
-        </h2><p>Fire radiant sensor pulses into a dark weaving loft. Redirect them with angled bumpers to reveal hidden heat sources.</p>
-        <button id="play">START GAME</button>
-        <button id="help">HOW TO PLAY</button>
-        <p id="helpText" hidden>Move with A/D or ←/→. Aim with your mouse or W/S. Click or press SPACE to fire. Pulses must bounce off bumpers before reaching heat sources. Level 2 has moving warp threads. Press R to restart.</p>
-        </section><section id="game" hidden><div class="hud"><div>LEVEL <b id="lv">1 / 2</b>
-        </div><div>MAPPED <b id="mapped">0 / 2</b></div>
-        <div>SHOTS <b id="shots">0</b></div>
-        <div>STATUS <b id="status">SCANNING</b></div>
-        </div><canvas id="c" width="960" height="600"></canvas><div class="keys">A/D MOVE · MOUSE AIM · CLICK/SPACE FIRE · R RESTART</div>
-        <div class="bottom"><button id="back">MAIN MENU</button>
-        <button id="next" hidden>NEXT LEVEL →</button></div></section><footer>LOOM LABS · FIELD INSTRUMENT 07</footer></main><script src="game.js">
-
-    </script></body></html>
+    </head>
+    <body>
+        <main>
+            <header>
+                <div>
+                    <small>TAPESTRY LOFT ARCADE</small>
+                    <h1>LOOM <span>BOLOMETER</span></h1>
+                </div>
+                <button id="restart">↻ RESTART</button>
+            </header>
+            <section id="menu">
+                <p class="symbol">✳</p>
+                <small>AIM • REFLECT • REVEAL</small>
+                <h2>Find the heat<br><i>between the threads.</i>
+                </h2><p>Fire radiant sensor pulses into a dark weaving loft. Redirect them with angled bumpers to reveal hidden heat sources.</p>
+                <button id="play">START GAME</button>
+                <button id="help">HOW TO PLAY</button>
+                <p id="helpText" hidden>Move with A/D or ←/→. Aim with your mouse or W/S. Click or press SPACE to fire. Pulses must bounce off bumpers before reaching heat sources. Levels 2 and 3 have moving warp threads. Press R to restart.</p>
+            </section>
+            <section id="game" hidden>
+                <div class="hud">
+                    <div>LEVEL <b id="lv">1 / 3</b>
+                    </div>
+                    <div>MAPPED <b id="mapped">0 / 2</b>
+                    </div>
+                    <div>SHOTS <b id="shots">0</b>
+                    </div>
+                    <div>STATUS <b id="status">SCANNING</b>
+                    </div>
+                </div>
+                <canvas id="c" width="960" height="600"></canvas>
+                <div class="keys">A/D MOVE · MOUSE AIM · CLICK/SPACE FIRE · R RESTART</div>
+                <div class="bottom"><button id="back">MAIN MENU
+                </button><button id="next" hidden>NEXT LEVEL →</button>
+                </div>
+            </section>
+            <footer>LOOM LABS · FIELD INSTRUMENT 07</footer>
+        </main>
+            <script src="game.js">
+            </script>
+    </body>
+</html>
