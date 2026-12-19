@@ -1,20 +1,54 @@
 # Loom Bolometer
 
-A 2D HTML5 Canvas arcade game set in tapestry weaving lofts.
+**Loom Bolometer** is a 2D HTML5 Canvas puzzle arcade game set in a tapestry weaving loft. Fire radiant sensor pulses into the chamber, redirect them with angled brass bumpers, and locate hidden heat sources.
 
-## Run
-Open `index.html` in a modern browser. No installation required.
+## Gameplay
 
-## Controls
-- Mouse: aim
-- Click / Space: fire radiant sensor pulse
-- A / D or Left / Right: move sensor
-- W / S or Up / Down: adjust aim
-- R: restart current level
+- Aim the sensor and fire pulses with the mouse or keyboard.
+- Pulses bounce off walls and angled bumper lines.
+- A pulse maps a heat source when it reaches within range.
+- Map every hidden heat source in a level to complete it.
+- Moving warp threads add hazards in later levels and can stop a pulse.
 
 ## Levels
-- Level 1: map two hidden heat sources; no active warp threads.
-- Level 2: map three heat sources while moving warp threads can disrupt pulses.
 
-## Files
-`index.html` interface, `style.css` styling, `game.js` gameplay and Canvas rendering.
+1. **Loft A - Calibration Chamber**: Map 2 heat sources in a chamber without moving warp threads.
+2. **Loft B - Tangle Chamber**: Map 3 heat sources while avoiding moving warp threads.
+3. **Loft C - Temple of Threads**: Map 4 heat sources in the most crowded chamber.
+
+## Controls
+
+| Action | Input |
+| --- | --- |
+| Move the sensor | `A` / `D` or `Left` / `Right` |
+| Aim | Mouse, `W` / `S`, or `Up` / `Down` |
+| Fire a pulse | `Left Click` or `Space` |
+| Restart the current level | `R` |
+
+The interface also provides **Restart**, **Main Menu**, **Next Level**, and **How to Play** buttons.
+
+## Run Locally
+
+No build step or package installation is required.
+
+1. Download or clone the project.
+2. Open `index.html` in a modern browser.
+
+For the most consistent local setup, serve the folder with a simple HTTP server:
+
+```powershell
+python -m http.server 8000
+```
+
+Then visit `http://localhost:8000`.
+
+## Project Files
+
+- `index.html` - page structure and game interface
+- `style.css` - layout, typography, HUD, and responsive styling
+- `game.js` - level data, pulse physics, collision handling, controls, and Canvas rendering
+
+## Requirements
+
+- A modern browser with HTML5 Canvas and JavaScript enabled
+- An internet connection for the optional Google Fonts used by the interface
