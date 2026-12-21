@@ -10,9 +10,12 @@
 - A pulse maps a heat source when it reaches within range.
 - Map every hidden heat source in a level to complete it.
 - Moving warp threads add hazards in later levels and can stop a pulse.
+- Earn 1,000 points whenever a level is completed. Points accumulate for the full run.
+- Restarting or revisiting a level does not award points more than once during that level run.
 
 ## Levels
 
+0. **Trail - Warm-up Chamber**: Map 1 heat source and learn the basic bumper ricochet.
 1. **Loft A - Calibration Chamber**: Map 2 heat sources in a chamber without moving warp threads.
 2. **Loft B - Tangle Chamber**: Map 3 heat sources while avoiding moving warp threads.
 3. **Loft C - Temple of Threads**: Map 4 heat sources in the most crowded chamber.
@@ -27,6 +30,10 @@
 | Restart the current level | `R` |
 
 The interface also provides **Restart**, **Main Menu**, **Next Level**, and **How to Play** buttons.
+
+The HUD tracks the current level, mapped heat sources, shots fired, earned points, and completion status.
+
+Starting a new game begins with the Trial level and resets the score to zero. Completing the Trial leads to Levels 1 through 3.
 
 ## Run Locally
 
