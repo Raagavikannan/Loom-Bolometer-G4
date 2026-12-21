@@ -5,6 +5,7 @@
 ## Gameplay
 
 - Aim the sensor and fire pulses with the mouse or keyboard.
+- Mouse aiming shows a fading red-dot trail, a target reticle, and a dotted guide from the sensor.
 - Pulses bounce off walls and angled bumper lines.
 - A pulse maps a heat source when it reaches within range.
 - Map every hidden heat source in a level to complete it.
@@ -45,8 +46,8 @@ Then visit `http://localhost:8000`.
 ## Project Files
 
 - `index.html` - page structure and game interface
-- `style.css` - layout, typography, HUD, and responsive styling
-- `game.js` - level data, pulse physics, collision handling, controls, and Canvas rendering
+- `style.css` - layout, typography, HUD, responsive styling, and the canvas cursor
+- `game.js` - level data, pulse physics, collision handling, controls, and Canvas rendering, including mouse aim feedback
 
 ## Requirements
 
