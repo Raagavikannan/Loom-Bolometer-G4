@@ -4,6 +4,7 @@
   const x = c.getContext('2d');
   const W = 960, H = 600;
   let level = 1, shots = 0, found = [], pulse = null, active = false, won = false;
+  let score = 0, levelAwarded = false;
   let px = 110, py = 520, angle = -0.55, t = 0, threads = [];
   let aimPoint = null, cursorTrail = [];
 
@@ -46,6 +47,7 @@
     pulse = null;
     active = true;
     won = false;
+    levelAwarded = false;
     px = 110;
     py = 520;
     angle = -0.55;
@@ -62,6 +64,8 @@
   function show() {
     $('menu').hidden = true;
     $('game').hidden = false;
+    score = 0;
+    $('points').textContent = '0';
     start(0);
   }
 
@@ -158,7 +162,12 @@
           if (found.length === data[level].targets.length) {
             won = true;
             active = false;
-            $('status').textContent = 'COMPLETE';
+            if (!levelAwarded) {
+              levelAwarded = true;
+              score += 1000;
+              $('points').textContent = score.toLocaleString();
+            }
+            $('status').textContent = 'COMPLETE +1000';
             $('next').hidden = level === 3;
           }
         }
