@@ -19,7 +19,7 @@ body{margin:0;background:radial-gradient(ellipse at top,#1b3035,#080d12 65%);
     #menu>p:not(.symbol){max-width:560px;color:#aabbb5;line-height:1.7}
     #play{background:#62e6c5;color:#071510;font-weight:bold}
     #helpText{border:1px solid #354a50;padding:15px;max-width:650px}
-    .hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+    .hud{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}
     .hud div{background:#142229;border:1px solid #354a50;padding:12px;font-size:11px;color:#9bb0a8}
     .hud b{display:block;color:#62e6c5;font-size:15px;margin-top:5px}
     canvas{width:100%;height:auto;border:1px solid #526a69;display:block;background:#081117;cursor:crosshair}
