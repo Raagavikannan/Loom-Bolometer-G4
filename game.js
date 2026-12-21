@@ -5,8 +5,14 @@
   const W = 960, H = 600;
   let level = 1, shots = 0, found = [], pulse = null, active = false, won = false;
   let px = 110, py = 520, angle = -0.55, t = 0, threads = [];
+  let aimPoint = null, cursorTrail = [];
 
   const data = {
+    0: {
+      targets: [[700, 180]],
+      b: [[390, 320, 530, 200]],
+      threads: []
+    },
     1: {
       targets: [[690, 180], [780, 420]],
       b: [[350, 150, 500, 270], [570, 420, 690, 300]],
@@ -43,8 +49,10 @@
     px = 110;
     py = 520;
     angle = -0.55;
+    aimPoint = null;
+    cursorTrail = [];
     threads = data[n].threads.map(a => ({ ...a }));
-    $('lv').textContent = n + ' / 3';
+    $('lv').textContent = n === 0 ? 'TRIAL' : n + ' / 3';
     $('mapped').textContent = '0 / ' + data[n].targets.length;
     $('shots').textContent = '0';
     $('status').textContent = 'SCANNING';
@@ -54,7 +62,7 @@
   function show() {
     $('menu').hidden = true;
     $('game').hidden = false;
-    start(1);
+    start(0);
   }
 
   function fire() {
@@ -84,6 +92,7 @@
 
   function tick() {
     t += 0.016;
+    cursorTrail = cursorTrail.filter(dot => t - dot.time < 1.5);
     if (level >= 2 && active) {
       threads.forEach(a => {
         a.y += a.s;
@@ -191,11 +200,18 @@
     x.fillStyle = '#afc6ba';
     x.font = '12px monospace';
     x.fillText(
+      level === 0 ? 'TRAIL - WARM-UP CHAMBER' :
       level === 1 ? 'LOFT A - CALIBRATION CHAMBER' :
       level === 2 ? 'LOFT B - TANGLE CHAMBER' :
       'LOFT C - TEMPLE OF THREADS',
       38, 50
     );
+
+    if (level === 0) {
+      x.fillStyle = '#91a8a1';
+      x.font = '11px monospace';
+      x.fillText('Aim through the angled bumper, then map the hidden heat source.', 38, 575);
+    }
 
     data[level].b.forEach(b => {
       x.lineWidth = 12;
@@ -270,11 +286,62 @@
       x.fill();
     }
 
+    if (active && !pulse && aimPoint) {
+      x.save();
+      x.setLineDash([3, 8]);
+      x.strokeStyle = 'rgba(255, 75, 88, 0.42)';
+      x.lineWidth = 2;
+      x.beginPath();
+      x.moveTo(px + Math.cos(angle) * 28, py + Math.sin(angle) * 28);
+      x.lineTo(aimPoint.x, aimPoint.y);
+      x.stroke();
+      x.setLineDash([]);
+
+      cursorTrail.forEach(dot => {
+        const age = t - dot.time;
+        const fade = 1 - age / 1.5;
+        x.globalAlpha = fade;
+        x.beginPath();
+        x.arc(dot.x, dot.y, 4 + fade * 2, 0, Math.PI * 2);
+        x.fillStyle = '#ff4b58';
+        x.shadowColor = '#ff4b58';
+        x.shadowBlur = 14;
+        x.fill();
+      });
+
+      x.globalAlpha = 1;
+      x.shadowBlur = 12;
+      x.shadowColor = '#ff4b58';
+      x.strokeStyle = '#ff4b58';
+      x.lineWidth = 2;
+      x.beginPath();
+      x.arc(aimPoint.x, aimPoint.y, 10, 0, Math.PI * 2);
+      x.stroke();
+      x.beginPath();
+      x.arc(aimPoint.x, aimPoint.y, 3, 0, Math.PI * 2);
+      x.fillStyle = '#ff4b58';
+      x.fill();
+      x.shadowBlur = 0;
+      x.strokeStyle = 'rgba(255, 75, 88, 0.8)';
+      x.lineWidth = 1;
+      x.beginPath();
+      x.moveTo(aimPoint.x - 15, aimPoint.y);
+      x.lineTo(aimPoint.x - 6, aimPoint.y);
+      x.moveTo(aimPoint.x + 6, aimPoint.y);
+      x.lineTo(aimPoint.x + 15, aimPoint.y);
+      x.moveTo(aimPoint.x, aimPoint.y - 15);
+      x.lineTo(aimPoint.x, aimPoint.y - 6);
+      x.moveTo(aimPoint.x, aimPoint.y + 6);
+      x.lineTo(aimPoint.x, aimPoint.y + 15);
+      x.stroke();
+      x.restore();
+    }
+
     if (won) {
       x.fillStyle = '#62e6c5';
       x.font = 'bold 38px sans-serif';
       x.textAlign = 'center';
-      x.fillText(level === 3 ? 'TEMPLE CLEAR' : 'HEAT MAP COMPLETE', 480, 300);
+      x.fillText(level === 0 ? 'TRIAL COMPLETE' : level === 3 ? 'TEMPLE CLEAR' : 'HEAT MAP COMPLETE', 480, 300);
       x.textAlign = 'left';
     }
   }
@@ -284,6 +351,9 @@
       const r = c.getBoundingClientRect();
       const mx = (e.clientX - r.left) * W / r.width;
       const my = (e.clientY - r.top) * H / r.height;
+      aimPoint = { x: mx, y: my };
+      cursorTrail.push({ x: mx, y: my, time: t });
+      if (cursorTrail.length > 24) cursorTrail.shift();
       angle = Math.atan2(my - py, mx - px);
     }
   });
@@ -312,7 +382,7 @@
     $('menu').hidden = false;
     active = false;
   };
-  $('next').onclick = () => start(level === 1 ? 2 : 3);
+  $('next').onclick = () => start(level === 0 ? 1 : level === 1 ? 2 : 3);
 
   requestAnimationFrame(tick);
 })();
